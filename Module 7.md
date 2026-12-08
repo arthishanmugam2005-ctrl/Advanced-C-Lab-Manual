@@ -16,12 +16,33 @@ Else
  
 Program:
 
-//type your code here
+#include <stdio.h>
+struct Person
+{
+    int age;
+    char name[20];
+};
+int main()
+{
+    struct Person p[1];
+    scanf("%d", &p[0].age);
+    scanf("%s", p[0].name);
+    printf("Age:%d\n", p[0].age);
+    printf("Name:%s", p[0].name);
+    printf("vaccine:%d\n", p[0].age);
+
+    if (p[0].age <= 6)
+        printf("eligibility:no");
+    else 
+       printf("eligibility:yes");
+    return 0;
+}
 
 
 Output:
 
-//paste your output here
+<img width="560" height="212" alt="image" src="https://github.com/user-attachments/assets/cbf43fcd-9ca8-43c4-b6b8-84adc9d962e1" />
+
 
 
 Result:
@@ -43,19 +64,35 @@ Algorithm:
 7.	Return 0
  
 Program:
-
-//type your code here
-
-
-
+#include <stdio.h>
+struct Data
+{
+    int num1;
+    int num2;
+};
+struct Result
+{
+    int sum;
+};
+struct Result processData(struct Data d)
+{
+    struct Result r;
+    r.sum = d.num1 + d.num2;
+    return r;
+}
+int main()
+{
+    struct Data input;
+    struct Result output;
+    scanf("%d", &input.num1);
+    scanf("%d", &input.num2);
+    output = processData(input);
+    printf("%d", output.sum);
+    return 0;
+}
 
 Output:
-
-
-//paste your output here
-
-
-
+<img width="293" height="231" alt="image" src="https://github.com/user-attachments/assets/a413af0a-868f-42cd-95eb-bcce2640d9f4" />
 
 Result:
 Thus, the program is verified successfully
@@ -85,25 +122,27 @@ Use scanf to input the file name into the name array.
 5.	Return 0 to indicate successful program execution.
  
 Program:
-
-//type your code here
-
-
-
+#include <stdio.h>
+int main()
+{
+    FILE *fp;
+    char filename[50];
+    scanf("%s", filename);
+    fp = fopen(filename, "w");
+    if (fp == NULL)
+    {
+        printf("File cannot be created");
+        return 1;
+    }
+    printf("%s File Created Successfully\n", filename);
+    printf("%s File Opened\n", filename);
+    fclose(fp);
+    printf("%s File Closed", filename);
+    return 0;
+}
 
 Output:
-
-
-//paste your output here
-
-
-
-
-
-
-
-
-
+<img width="927" height="307" alt="image" src="https://github.com/user-attachments/assets/37b29064-902a-439c-9624-1b8608d5e089" />
 
 
 Result:
@@ -133,20 +172,44 @@ Use scanf to input the file name into the name array and the number of strings i
  
 Program:
 
-//type your code here
+#include <stdio.h>
 
+int main()
+{
+    FILE *fp;
+    char filename[50];
+    char text[100];
+    int n, i;
 
+    scanf("%s", filename);
 
+    fp = fopen(filename, "w");
+
+    if (fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+
+    printf("%s Opened\n", filename);
+
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%s", text);
+        fprintf(fp, "%s\n", text);
+    }
+
+    fclose(fp);
+
+    printf("Data added Successfully");
+
+    return 0;
+}
 
 Output:
-
-
-//paste your output here
-
-
-
-
-
+<img width="633" height="277" alt="image" src="https://github.com/user-attachments/assets/b8003b6e-433a-491a-88dc-0c1409a6952a" />
 
 Result:
 Thus, the program is verified successfully
@@ -186,20 +249,36 @@ Algorithm:
 13.End the program by returning 0.
 
 Program:
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-//type your code here
+typedef struct {
+    char subject[50];
+    int marks;
+}Student;
 
+int main() {
+    int n;
+    scanf("%d", &n);
 
+    Student *students = (Student *)malloc(n * sizeof(Student));
 
+    for (int i = 0; i < n; i++) {
+        scanf("%s", students[i].subject);
+        scanf("%d", &students[i].marks);
+    }
 
+    for (int i = 0; i < n; i++) {
+        printf("%s  %d\n", students[i].subject, students[i].marks);
+    }
+
+    free(students);
+
+    return 0;
+}
 Output:
-
-
-//paste your output here
-
-
-
-
+<img width="442" height="296" alt="image" src="https://github.com/user-attachments/assets/284300a6-5ff1-443c-bf31-b33913589105" />
 
 
 Result:
